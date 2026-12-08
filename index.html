@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="ApexGear Store — Modern tech and lifestyle storefront with interactive shopping cart, dynamic quantity management, and instant multi-currency conversion defaulting to PKR." />
+    <title>ApexGear Store | Tech &amp; Lifestyle Interactive Cart</title>
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ========================================================================
+       1. STICKY HEADER: BRAND, CATEGORY FILTER, CURRENCY SWITCHER & CART BUTTON
+       ======================================================================== -->
+    <header class="store-header">
+        <div class="container header-inner">
+            <div class="brand-group">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-name">ApexGear <span>Store</span></div>
+                    <p class="brand-tagline">Precision Tech &amp; Workspace Essentials</p>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <nav class="category-nav" id="category-nav" aria-label="Product Categories">
+                <button type="button" class="cat-pill is-active" data-category="All" aria-pressed="true">All</button>
+                <button type="button" class="cat-pill" data-category="Audio" aria-pressed="false">Audio</button>
+                <button type="button" class="cat-pill" data-category="Workspace" aria-pressed="false">Workspace</button>
+                <button type="button" class="cat-pill" data-category="Wearables" aria-pressed="false">Wearables</button>
+            </nav>
+
+            <!-- Currency Switcher (Default PKR) + Cart Toggle -->
+            <div class="header-actions">
+                <div class="currency-picker">
+                    <label for="currency-select">Currency</label>
+                    <select id="currency-select" class="currency-select" aria-label="Select display currency">
+                        <option value="PKR" selected>PKR (Rs.)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (&euro;)</option>
+                        <option value="GBP">GBP (&pound;)</option>
+                        <option value="AED">AED (AED)</option>
+                    </select>
+                </div>
+
+                <button type="button" id="cart-toggle-btn" class="cart-toggle-btn" aria-label="Open shopping cart">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span>Cart</span>
+                    <span id="header-cart-badge" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================================
+       2. MAIN STOREFRONT: PRODUCT CATALOG + INTERACTIVE SHOPPING CART
+       ======================================================================== -->
+    <main class="container store-main">
+        <div class="store-layout">
+            <!-- Left Column: Product Listing -->
+            <section aria-labelledby="catalog-heading">
+                <div class="catalog-header">
+                    <div>
+                        <h1 id="catalog-heading" class="catalog-title">Featured Gear &amp; Accessories</h1>
+                        <p class="catalog-subtitle">All base prices in PKR with live currency conversion across your
+                            cart.</p>
+                    </div>
+                    <div class="rate-pill" id="active-rate-pill" aria-live="polite">
+                        <span class="rate-dot" aria-hidden="true"></span>
+                        <span id="rate-info-text">Base Currency: PKR (Rs.)</span>
+                    </div>
+                </div>
+
+                <div id="product-grid" class="product-grid"></div>
+            </section>
+
+            <!-- Mobile Backdrop for Slide-Over Cart Drawer -->
+            <div id="cart-backdrop" class="cart-backdrop" aria-hidden="true"></div>
+
+            <!-- Right Column: Sticky Cart Sidebar / Mobile Drawer -->
+            <aside id="cart-sidebar" class="cart-sidebar" aria-label="Shopping Cart">
+                <div class="cart-header">
+                    <div class="cart-header-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span>Your Cart (<span id="sidebar-item-count">0</span>)</span>
+                    </div>
+
+                    <div class="cart-header-actions">
+                        <button type="button" id="clear-cart-btn" class="clear-cart-btn" disabled>
+                            Clear Cart
+                        </button>
+                        <button type="button" id="mobile-close-cart" class="mobile-close-cart"
+                            aria-label="Close shopping cart">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Free Delivery Threshold Notice -->
+                <div id="shipping-banner" class="shipping-banner">
+                    Add Rs. 20,000 more for Free Express Delivery!
+                </div>
+
+                <!-- Cart Items Container -->
+                <div id="cart-items-list" class="cart-items-list" aria-live="polite"></div>
+
+                <!-- Cart Totals & Checkout CTA -->
+                <div class="cart-footer">
+                    <div class="summary-line">
+                        <span>Total Items</span>
+                        <strong id="summary-total-items">0</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong id="summary-subtotal">Rs. 0</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Estimated Delivery</span>
+                        <strong id="summary-shipping">Rs. 0</strong>
+                    </div>
+                    <div class="summary-line is-grand">
+                        <span>Overall Cart Total</span>
+                        <span id="summary-grand-total">Rs. 0</span>
+                    </div>
+
+                    <button type="button" id="checkout-btn" class="checkout-btn" disabled>
+                        <span>Proceed to Checkout</span>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ========================================================================
+       3. CHECKOUT ORDER SUMMARY MODAL
+       ======================================================================== -->
+    <div id="checkout-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="checkout-modal-title" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="checkout-modal-title">Order Summary</h2>
+                <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close order summary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="order-meta-bar">
+                    <span>Order Ref: <strong id="modal-order-id">#APX-84920</strong></span>
+                    <span>Currency: <strong id="modal-currency-label">PKR (Rs.)</strong></span>
+                </div>
+
+                <div id="modal-order-items" class="order-items-list"></div>
+
+                <div class="order-totals-box">
+                    <div class="summary-line">
+                        <span>Items Subtotal</span>
+                        <strong id="modal-subtotal">Rs. 0</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Express Delivery</span>
+                        <strong id="modal-shipping">Rs. 0</strong>
+                    </div>
+                    <div class="summary-line is-grand">
+                        <span>Total Payable</span>
+                        <span id="modal-grand-total">Rs. 0</span>
+                    </div>
+                </div>
+
+                <div id="order-success-banner" class="order-success-banner" role="status" aria-live="polite">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span id="order-success-text">Order confirmed! Thank you for shopping with ApexGear Store.</span>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="modal-cancel-btn" class="btn-secondary">Back to Cart</button>
+                <button type="button" id="modal-confirm-btn" class="btn-confirm-order">Confirm Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================
+       4. FOOTER
+       ======================================================================== -->
+    <footer class="store-footer">
+        <div class="container">
+            &copy; <span id="footer-year"></span> <span>ApexGear Store</span>. Interactive Shopping Cart with
+            Multi-Currency Conversion &amp; Persistent Storage.
+        </div>
+    </footer>
+
+    <!-- ========================================================================
+       5. ES6+ JAVASCRIPT: PRODUCTS, MULTI-CURRENCY CONVERSION, CART & STORAGE
+       ======================================================================== -->
+    <script src="script.js"></script>
+</body>
+
+</html>
